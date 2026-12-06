@@ -1,0 +1,1586 @@
+{
+  "metadata": {
+    "observation_period": {
+      "start": "2025-12-01",
+      "end": "2026-12-06"
+    },
+    "data_fetched_at_utc": "2026-12-06T15:05:15.622786+00:00",
+    "nvd_total_scanned_in_period": 119756,
+    "cisa_kev_catalog_version": "2026.12.04",
+    "cisa_kev_total_entries": 1814,
+    "cisa_kev_added_in_period_top_vendors": {
+      "Microsoft": 43,
+      "Cisco": 23,
+      "Google": 11,
+      "Apple": 11,
+      "Fortinet": 10,
+      "Linux": 9,
+      "Ivanti": 8,
+      "Adobe": 7,
+      "SonicWall": 6,
+      "Citrix": 6
+    }
+  },
+  "filtering_audit": {
+    "windows_11": {
+      "raw_all_msrc_cves": 20279,
+      "excluded_non_win11_products": 16795,
+      "excluded_store_extensions_and_dotnet_only": 58,
+      "excluded_outside_nvd_period": 2,
+      "final_core_in_period": 3424,
+      "final_26h2_in_period": 1664
+    },
+    "macos": {
+      "raw_nvd_macos_cpe_records": 2658,
+      "raw_apple_core_advisory_cves": 1099,
+      "excluded_third_party_nvd_cpe_apps": 1595,
+      "excluded_standalone_apple_apps_only": 12,
+      "excluded_outside_nvd_period": 12,
+      "final_core_in_period": 1087,
+      "final_macos_27_in_period": 551
+    },
+    "ubuntu_2604": {
+      "raw_all_resolute_usn_cves": 9035,
+      "excluded_universe_only": 892,
+      "excluded_non_core_main_apps": 1115,
+      "excluded_outside_nvd_period": 127,
+      "final_core_in_period": 6980,
+      "final_kernel_in_period": 6322,
+      "final_userland_in_period": 658,
+      "rust_vs_c_notice_cves": {
+        "rust-coreutils": [
+          "CVE-2026-35341",
+          "CVE-2026-35344",
+          "CVE-2026-35345",
+          "CVE-2026-35348",
+          "CVE-2026-35350",
+          "CVE-2026-35351",
+          "CVE-2026-35354",
+          "CVE-2026-35357",
+          "CVE-2026-35359",
+          "CVE-2026-35360",
+          "CVE-2026-35363",
+          "CVE-2026-35364",
+          "CVE-2026-35367",
+          "CVE-2026-35368",
+          "CVE-2026-35373",
+          "CVE-2026-35374",
+          "CVE-2026-35376",
+          "CVE-2026-35377",
+          "CVE-2026-93658"
+        ],
+        "coreutils": [
+          "CVE-2025-5278",
+          "CVE-2026-56391"
+        ],
+        "sudo": [
+          "CVE-2026-82474",
+          "CVE-2026-96512"
+        ],
+        "rust-sudo-rs": []
+      }
+    }
+  },
+  "cohorts": {
+    "windows_11_core": {
+      "cohort_id": "windows_11_core",
+      "label": "Windows 11 Pro Core OS (24H2/25H2/26H2)",
+      "total_cves": 3424,
+      "scored_cves": 3424,
+      "unscored_cves": 0,
+      "cvss_versions_used": {
+        "4.0": 1,
+        "3.1": 3423
+      },
+      "cvss_mean": 7.27,
+      "cvss_median": 7.5,
+      "cvss_stdev": 1.08,
+      "cvss_min": 3.3,
+      "cvss_max": 9.9,
+      "severity_distribution": {
+        "Low": {
+          "count": 6,
+          "pct_of_total": 0.18,
+          "pct_of_scored": 0.18
+        },
+        "Medium": {
+          "count": 773,
+          "pct_of_total": 22.58,
+          "pct_of_scored": 22.58
+        },
+        "High": {
+          "count": 2534,
+          "pct_of_total": 74.01,
+          "pct_of_scored": 74.01
+        },
+        "Critical": {
+          "count": 111,
+          "pct_of_total": 3.24,
+          "pct_of_scored": 3.24
+        },
+        "Unscored": {
+          "count": 0,
+          "pct_of_total": 0.0,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 3423,
+      "cwe_unclassified_cves": 1,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 905,
+          "pct_of_cwe_classified": 26.44,
+          "pct_of_total": 26.43
+        },
+        {
+          "cwe_id": "CWE-122",
+          "name": "Heap-based Buffer Overflow",
+          "count": 856,
+          "pct_of_cwe_classified": 25.01,
+          "pct_of_total": 25.0
+        },
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 395,
+          "pct_of_cwe_classified": 11.54,
+          "pct_of_total": 11.54
+        },
+        {
+          "cwe_id": "CWE-362",
+          "name": "Race Condition",
+          "count": 262,
+          "pct_of_cwe_classified": 7.65,
+          "pct_of_total": 7.65
+        },
+        {
+          "cwe_id": "CWE-190",
+          "name": "Integer Overflow or Wraparound",
+          "count": 124,
+          "pct_of_cwe_classified": 3.62,
+          "pct_of_total": 3.62
+        },
+        {
+          "cwe_id": "CWE-822",
+          "name": "Untrusted Pointer Dereference",
+          "count": 118,
+          "pct_of_cwe_classified": 3.45,
+          "pct_of_total": 3.45
+        },
+        {
+          "cwe_id": "CWE-415",
+          "name": "Double Free",
+          "count": 76,
+          "pct_of_cwe_classified": 2.22,
+          "pct_of_total": 2.22
+        },
+        {
+          "cwe_id": "CWE-121",
+          "name": "Stack-based Buffer Overflow",
+          "count": 74,
+          "pct_of_cwe_classified": 2.16,
+          "pct_of_total": 2.16
+        },
+        {
+          "cwe_id": "CWE-908",
+          "name": "Use of Uninitialized Resource",
+          "count": 69,
+          "pct_of_cwe_classified": 2.02,
+          "pct_of_total": 2.02
+        },
+        {
+          "cwe_id": "CWE-126",
+          "name": "Buffer Over-read",
+          "count": 66,
+          "pct_of_cwe_classified": 1.93,
+          "pct_of_total": 1.93
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 2637,
+          "pct_of_cwe_classified": 77.04
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 472,
+          "pct_of_cwe_classified": 13.79
+        },
+        "Concurrency & Synchronization": {
+          "count": 311,
+          "pct_of_cwe_classified": 9.09
+        },
+        "Access Control & Privilege": {
+          "count": 194,
+          "pct_of_cwe_classified": 5.67
+        }
+      },
+      "cisa_kev_count": 13,
+      "cisa_kev_pct_of_total": 0.38,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2025-62221",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Use After Free Vulnerability",
+          "date_added": "2025-12-09",
+          "published": "2025-12-09",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-416"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-111497",
+          "vendor_project": "Google",
+          "product": "Brotli",
+          "vulnerability_name": "Google Brotli Unchecked Return Value Vulnerability",
+          "date_added": "2026-10-27",
+          "published": "2026-10-22",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-252",
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-20805",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Information Disclosure Vulnerability",
+          "date_added": "2026-01-13",
+          "published": "2026-01-13",
+          "cvss_score": 5.5,
+          "cvss_severity": "Medium",
+          "cwes": [
+            "CWE-200"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-21510",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Shell Protection Mechanism Failure Vulnerability",
+          "date_added": "2026-02-10",
+          "published": "2026-02-10",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-693"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-21513",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft MSHTML Framework Protection Mechanism Failure Vulnerability",
+          "date_added": "2026-02-10",
+          "published": "2026-02-10",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-693"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-21519",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Type Confusion Vulnerability",
+          "date_added": "2026-02-10",
+          "published": "2026-02-10",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-843"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-21525",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows NULL Pointer Dereference Vulnerability",
+          "date_added": "2026-02-10",
+          "published": "2026-02-10",
+          "cvss_score": 6.2,
+          "cvss_severity": "Medium",
+          "cwes": [
+            "CWE-476"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-21533",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Improper Privilege Management Vulnerability",
+          "date_added": "2026-02-10",
+          "published": "2026-02-10",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-269"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-32202",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Protection Mechanism Failure Vulnerability",
+          "date_added": "2026-04-28",
+          "published": "2026-04-14",
+          "cvss_score": 4.3,
+          "cvss_severity": "Medium",
+          "cwes": [
+            "CWE-693"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-33824",
+          "vendor_project": "Microsoft",
+          "product": "Internet Key Exchange (IKE) Service Extensions",
+          "vulnerability_name": "Microsoft Internet Key Exchange (IKE) Service Extensions Double Free Vulnerability",
+          "date_added": "2026-08-18",
+          "published": "2026-04-14",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-415"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-68820",
+          "vendor_project": "Microsoft",
+          "product": "Windows Ancillary Function Driver for WinSock",
+          "vulnerability_name": "Microsoft Windows Ancillary Function Driver for WinSock Use-After-Free Vulnerability",
+          "date_added": "2026-08-11",
+          "published": "2026-08-11",
+          "cvss_score": 7.0,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-416"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-81963",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Link Following Vulnerability",
+          "date_added": "2026-09-08",
+          "published": "2026-09-08",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-59",
+            "CWE-284"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-96951",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Command Injection Vulnerability",
+          "date_added": "2026-10-13",
+          "published": "2026-10-13",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-77"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2025-12": 37,
+        "2026-01": 86,
+        "2026-02": 28,
+        "2026-03": 43,
+        "2026-04": 123,
+        "2026-05": 62,
+        "2026-06": 114,
+        "2026-07": 384,
+        "2026-08": 203,
+        "2026-09": 635,
+        "2026-10": 1036,
+        "2026-11": 673
+      }
+    },
+    "windows_11_26h2": {
+      "cohort_id": "windows_11_26h2",
+      "label": "Windows 11 Pro 26H2 (Oct-Nov 2026)",
+      "total_cves": 1664,
+      "scored_cves": 1664,
+      "unscored_cves": 0,
+      "cvss_versions_used": {
+        "3.1": 1664
+      },
+      "cvss_mean": 7.23,
+      "cvss_median": 7.5,
+      "cvss_stdev": 1.11,
+      "cvss_min": 3.3,
+      "cvss_max": 9.8,
+      "severity_distribution": {
+        "Low": {
+          "count": 1,
+          "pct_of_total": 0.06,
+          "pct_of_scored": 0.06
+        },
+        "Medium": {
+          "count": 407,
+          "pct_of_total": 24.46,
+          "pct_of_scored": 24.46
+        },
+        "High": {
+          "count": 1195,
+          "pct_of_total": 71.81,
+          "pct_of_scored": 71.81
+        },
+        "Critical": {
+          "count": 61,
+          "pct_of_total": 3.67,
+          "pct_of_scored": 3.67
+        },
+        "Unscored": {
+          "count": 0,
+          "pct_of_total": 0.0,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 1664,
+      "cwe_unclassified_cves": 0,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 440,
+          "pct_of_cwe_classified": 26.44,
+          "pct_of_total": 26.44
+        },
+        {
+          "cwe_id": "CWE-122",
+          "name": "Heap-based Buffer Overflow",
+          "count": 392,
+          "pct_of_cwe_classified": 23.56,
+          "pct_of_total": 23.56
+        },
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 210,
+          "pct_of_cwe_classified": 12.62,
+          "pct_of_total": 12.62
+        },
+        {
+          "cwe_id": "CWE-822",
+          "name": "Untrusted Pointer Dereference",
+          "count": 82,
+          "pct_of_cwe_classified": 4.93,
+          "pct_of_total": 4.93
+        },
+        {
+          "cwe_id": "CWE-362",
+          "name": "Race Condition",
+          "count": 80,
+          "pct_of_cwe_classified": 4.81,
+          "pct_of_total": 4.81
+        },
+        {
+          "cwe_id": "CWE-190",
+          "name": "Integer Overflow or Wraparound",
+          "count": 56,
+          "pct_of_cwe_classified": 3.37,
+          "pct_of_total": 3.37
+        },
+        {
+          "cwe_id": "CWE-415",
+          "name": "Double Free",
+          "count": 40,
+          "pct_of_cwe_classified": 2.4,
+          "pct_of_total": 2.4
+        },
+        {
+          "cwe_id": "CWE-121",
+          "name": "Stack-based Buffer Overflow",
+          "count": 35,
+          "pct_of_cwe_classified": 2.1,
+          "pct_of_total": 2.1
+        },
+        {
+          "cwe_id": "CWE-908",
+          "name": "Use of Uninitialized Resource",
+          "count": 34,
+          "pct_of_cwe_classified": 2.04,
+          "pct_of_total": 2.04
+        },
+        {
+          "cwe_id": "CWE-497",
+          "name": "Exposure of Sensitive System Information",
+          "count": 34,
+          "pct_of_cwe_classified": 2.04,
+          "pct_of_total": 2.04
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 1297,
+          "pct_of_cwe_classified": 77.94
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 227,
+          "pct_of_cwe_classified": 13.64
+        },
+        "Concurrency & Synchronization": {
+          "count": 112,
+          "pct_of_cwe_classified": 6.73
+        },
+        "Access Control & Privilege": {
+          "count": 91,
+          "pct_of_cwe_classified": 5.47
+        }
+      },
+      "cisa_kev_count": 2,
+      "cisa_kev_pct_of_total": 0.12,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2026-111497",
+          "vendor_project": "Google",
+          "product": "Brotli",
+          "vulnerability_name": "Google Brotli Unchecked Return Value Vulnerability",
+          "date_added": "2026-10-27",
+          "published": "2026-10-22",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-252",
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-96951",
+          "vendor_project": "Microsoft",
+          "product": "Windows",
+          "vulnerability_name": "Microsoft Windows Command Injection Vulnerability",
+          "date_added": "2026-10-13",
+          "published": "2026-10-13",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-77"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2026-10": 1008,
+        "2026-11": 656
+      }
+    },
+    "macos_core": {
+      "cohort_id": "macos_core",
+      "label": "macOS Core OS (Tahoe 26 & Golden Gate 27)",
+      "total_cves": 1087,
+      "scored_cves": 1087,
+      "unscored_cves": 0,
+      "cvss_versions_used": {
+        "3.1": 1087
+      },
+      "cvss_mean": 6.58,
+      "cvss_median": 6.5,
+      "cvss_stdev": 1.62,
+      "cvss_min": 2.4,
+      "cvss_max": 10.0,
+      "severity_distribution": {
+        "Low": {
+          "count": 42,
+          "pct_of_total": 3.86,
+          "pct_of_scored": 3.86
+        },
+        "Medium": {
+          "count": 580,
+          "pct_of_total": 53.36,
+          "pct_of_scored": 53.36
+        },
+        "High": {
+          "count": 379,
+          "pct_of_total": 34.87,
+          "pct_of_scored": 34.87
+        },
+        "Critical": {
+          "count": 86,
+          "pct_of_total": 7.91,
+          "pct_of_scored": 7.91
+        },
+        "Unscored": {
+          "count": 0,
+          "pct_of_total": 0.0,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 1068,
+      "cwe_unclassified_cves": 19,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-787",
+          "name": "Out-of-bounds Write",
+          "count": 129,
+          "pct_of_cwe_classified": 12.08,
+          "pct_of_total": 11.87
+        },
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 110,
+          "pct_of_cwe_classified": 10.3,
+          "pct_of_total": 10.12
+        },
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 99,
+          "pct_of_cwe_classified": 9.27,
+          "pct_of_total": 9.11
+        },
+        {
+          "cwe_id": "CWE-119",
+          "name": "Improper Restriction of Operations within Memory Buffer",
+          "count": 93,
+          "pct_of_cwe_classified": 8.71,
+          "pct_of_total": 8.56
+        },
+        {
+          "cwe_id": "CWE-284",
+          "name": "Improper Access Control",
+          "count": 83,
+          "pct_of_cwe_classified": 7.77,
+          "pct_of_total": 7.64
+        },
+        {
+          "cwe_id": "CWE-200",
+          "name": "Exposure of Sensitive Information",
+          "count": 72,
+          "pct_of_cwe_classified": 6.74,
+          "pct_of_total": 6.62
+        },
+        {
+          "cwe_id": "CWE-362",
+          "name": "Race Condition",
+          "count": 58,
+          "pct_of_cwe_classified": 5.43,
+          "pct_of_total": 5.34
+        },
+        {
+          "cwe_id": "CWE-120",
+          "name": "Buffer Copy without Checking Size of Input",
+          "count": 51,
+          "pct_of_cwe_classified": 4.78,
+          "pct_of_total": 4.69
+        },
+        {
+          "cwe_id": "CWE-22",
+          "name": "Path Traversal",
+          "count": 40,
+          "pct_of_cwe_classified": 3.75,
+          "pct_of_total": 3.68
+        },
+        {
+          "cwe_id": "CWE-693",
+          "name": "Protection Mechanism Failure",
+          "count": 40,
+          "pct_of_cwe_classified": 3.75,
+          "pct_of_total": 3.68
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 491,
+          "pct_of_cwe_classified": 45.97
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 264,
+          "pct_of_cwe_classified": 24.72
+        },
+        "Access Control & Privilege": {
+          "count": 254,
+          "pct_of_cwe_classified": 23.78
+        },
+        "Concurrency & Synchronization": {
+          "count": 59,
+          "pct_of_cwe_classified": 5.52
+        }
+      },
+      "cisa_kev_count": 6,
+      "cisa_kev_pct_of_total": 0.552,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2025-14174",
+          "vendor_project": "Google",
+          "product": "Chromium",
+          "vulnerability_name": "Google Chromium Out of Bounds Memory Access Vulnerability",
+          "date_added": "2025-12-12",
+          "published": "2025-12-12",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787",
+            "CWE-119"
+          ]
+        },
+        {
+          "cve_id": "CVE-2025-43529",
+          "vendor_project": "Apple",
+          "product": "Multiple Products",
+          "vulnerability_name": "Apple Multiple Products Use-After-Free WebKit Vulnerability",
+          "date_added": "2025-12-15",
+          "published": "2025-12-17",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-416"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-111497",
+          "vendor_project": "Google",
+          "product": "Brotli",
+          "vulnerability_name": "Google Brotli Unchecked Return Value Vulnerability",
+          "date_added": "2026-10-27",
+          "published": "2026-10-22",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-252",
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-20700",
+          "vendor_project": "Apple",
+          "product": "Multiple Products",
+          "vulnerability_name": "Apple Multiple Buffer Overflow Vulnerability",
+          "date_added": "2026-02-12",
+          "published": "2026-02-11",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-119"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-65400",
+          "vendor_project": "Apple",
+          "product": "macOS",
+          "vulnerability_name": "Apple macOS Improper Authentication Vulnerability",
+          "date_added": "2026-08-18",
+          "published": "2026-08-06",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-287"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-86950",
+          "vendor_project": "Apple",
+          "product": "Multiple Products",
+          "vulnerability_name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+          "date_added": "2026-09-29",
+          "published": "2026-09-28",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2025-12": 48,
+        "2026-01": 6,
+        "2026-02": 63,
+        "2026-03": 81,
+        "2026-04": 1,
+        "2026-05": 85,
+        "2026-06": 37,
+        "2026-07": 158,
+        "2026-08": 35,
+        "2026-09": 222,
+        "2026-10": 335,
+        "2026-11": 16
+      }
+    },
+    "macos_27_golden_gate": {
+      "cohort_id": "macos_27_golden_gate",
+      "label": "macOS 27 Golden Gate (Sep-Nov 2026)",
+      "total_cves": 551,
+      "scored_cves": 551,
+      "unscored_cves": 0,
+      "cvss_versions_used": {
+        "3.1": 551
+      },
+      "cvss_mean": 6.49,
+      "cvss_median": 6.5,
+      "cvss_stdev": 1.48,
+      "cvss_min": 3.1,
+      "cvss_max": 10.0,
+      "severity_distribution": {
+        "Low": {
+          "count": 20,
+          "pct_of_total": 3.63,
+          "pct_of_scored": 3.63
+        },
+        "Medium": {
+          "count": 301,
+          "pct_of_total": 54.63,
+          "pct_of_scored": 54.63
+        },
+        "High": {
+          "count": 206,
+          "pct_of_total": 37.39,
+          "pct_of_scored": 37.39
+        },
+        "Critical": {
+          "count": 24,
+          "pct_of_total": 4.36,
+          "pct_of_scored": 4.36
+        },
+        "Unscored": {
+          "count": 0,
+          "pct_of_total": 0.0,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 549,
+      "cwe_unclassified_cves": 2,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-787",
+          "name": "Out-of-bounds Write",
+          "count": 77,
+          "pct_of_cwe_classified": 14.03,
+          "pct_of_total": 13.97
+        },
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 75,
+          "pct_of_cwe_classified": 13.66,
+          "pct_of_total": 13.61
+        },
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 46,
+          "pct_of_cwe_classified": 8.38,
+          "pct_of_total": 8.35
+        },
+        {
+          "cwe_id": "CWE-284",
+          "name": "Improper Access Control",
+          "count": 36,
+          "pct_of_cwe_classified": 6.56,
+          "pct_of_total": 6.53
+        },
+        {
+          "cwe_id": "CWE-862",
+          "name": "Missing Authorization",
+          "count": 31,
+          "pct_of_cwe_classified": 5.65,
+          "pct_of_total": 5.63
+        },
+        {
+          "cwe_id": "CWE-362",
+          "name": "Race Condition",
+          "count": 30,
+          "pct_of_cwe_classified": 5.46,
+          "pct_of_total": 5.44
+        },
+        {
+          "cwe_id": "CWE-200",
+          "name": "Exposure of Sensitive Information",
+          "count": 27,
+          "pct_of_cwe_classified": 4.92,
+          "pct_of_total": 4.9
+        },
+        {
+          "cwe_id": "CWE-693",
+          "name": "Protection Mechanism Failure",
+          "count": 25,
+          "pct_of_cwe_classified": 4.55,
+          "pct_of_total": 4.54
+        },
+        {
+          "cwe_id": "CWE-22",
+          "name": "Path Traversal",
+          "count": 23,
+          "pct_of_cwe_classified": 4.19,
+          "pct_of_total": 4.17
+        },
+        {
+          "cwe_id": "CWE-863",
+          "name": "Incorrect Authorization",
+          "count": 20,
+          "pct_of_cwe_classified": 3.64,
+          "pct_of_total": 3.63
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 263,
+          "pct_of_cwe_classified": 47.91
+        },
+        "Access Control & Privilege": {
+          "count": 151,
+          "pct_of_cwe_classified": 27.5
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 104,
+          "pct_of_cwe_classified": 18.94
+        },
+        "Concurrency & Synchronization": {
+          "count": 31,
+          "pct_of_cwe_classified": 5.65
+        }
+      },
+      "cisa_kev_count": 2,
+      "cisa_kev_pct_of_total": 0.363,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2026-111497",
+          "vendor_project": "Google",
+          "product": "Brotli",
+          "vulnerability_name": "Google Brotli Unchecked Return Value Vulnerability",
+          "date_added": "2026-10-27",
+          "published": "2026-10-22",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-252",
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-65400",
+          "vendor_project": "Apple",
+          "product": "macOS",
+          "vulnerability_name": "Apple macOS Improper Authentication Vulnerability",
+          "date_added": "2026-08-18",
+          "published": "2026-08-06",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-287"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2026-04": 1,
+        "2026-05": 1,
+        "2026-07": 3,
+        "2026-08": 2,
+        "2026-09": 202,
+        "2026-10": 327,
+        "2026-11": 15
+      }
+    },
+    "ubuntu_2604_core": {
+      "cohort_id": "ubuntu_2604_core",
+      "label": "Ubuntu 26.04 LTS Core OS + Kernel 7.0",
+      "total_cves": 6980,
+      "scored_cves": 4370,
+      "unscored_cves": 2610,
+      "cvss_versions_used": {
+        "4.0": 24,
+        "3.1": 4339,
+        "3.0": 7
+      },
+      "cvss_mean": 7.41,
+      "cvss_median": 7.8,
+      "cvss_stdev": 1.42,
+      "cvss_min": 1.9,
+      "cvss_max": 10.0,
+      "severity_distribution": {
+        "Low": {
+          "count": 60,
+          "pct_of_total": 0.86,
+          "pct_of_scored": 1.37
+        },
+        "Medium": {
+          "count": 1095,
+          "pct_of_total": 15.69,
+          "pct_of_scored": 25.06
+        },
+        "High": {
+          "count": 2700,
+          "pct_of_total": 38.68,
+          "pct_of_scored": 61.78
+        },
+        "Critical": {
+          "count": 515,
+          "pct_of_total": 7.38,
+          "pct_of_scored": 11.78
+        },
+        "Unscored": {
+          "count": 2610,
+          "pct_of_total": 37.39,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 2398,
+      "cwe_unclassified_cves": 4582,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 398,
+          "pct_of_cwe_classified": 16.6,
+          "pct_of_total": 5.7
+        },
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 296,
+          "pct_of_cwe_classified": 12.34,
+          "pct_of_total": 4.24
+        },
+        {
+          "cwe_id": "CWE-476",
+          "name": "NULL Pointer Dereference",
+          "count": 268,
+          "pct_of_cwe_classified": 11.18,
+          "pct_of_total": 3.84
+        },
+        {
+          "cwe_id": "CWE-787",
+          "name": "Out-of-bounds Write",
+          "count": 197,
+          "pct_of_cwe_classified": 8.22,
+          "pct_of_total": 2.82
+        },
+        {
+          "cwe_id": "CWE-401",
+          "name": "Missing Release of Memory after Effective Lifetime",
+          "count": 164,
+          "pct_of_cwe_classified": 6.84,
+          "pct_of_total": 2.35
+        },
+        {
+          "cwe_id": "CWE-362",
+          "name": "Race Condition",
+          "count": 145,
+          "pct_of_cwe_classified": 6.05,
+          "pct_of_total": 2.08
+        },
+        {
+          "cwe_id": "CWE-190",
+          "name": "Integer Overflow or Wraparound",
+          "count": 112,
+          "pct_of_cwe_classified": 4.67,
+          "pct_of_total": 1.6
+        },
+        {
+          "cwe_id": "CWE-667",
+          "name": "Improper Locking",
+          "count": 79,
+          "pct_of_cwe_classified": 3.29,
+          "pct_of_total": 1.13
+        },
+        {
+          "cwe_id": "CWE-20",
+          "name": "Improper Input Validation",
+          "count": 61,
+          "pct_of_cwe_classified": 2.54,
+          "pct_of_total": 0.87
+        },
+        {
+          "cwe_id": "CWE-415",
+          "name": "Double Free",
+          "count": 61,
+          "pct_of_cwe_classified": 2.54,
+          "pct_of_total": 0.87
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 1576,
+          "pct_of_cwe_classified": 65.72
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 540,
+          "pct_of_cwe_classified": 22.52
+        },
+        "Concurrency & Synchronization": {
+          "count": 247,
+          "pct_of_cwe_classified": 10.3
+        },
+        "Access Control & Privilege": {
+          "count": 79,
+          "pct_of_cwe_classified": 3.29
+        }
+      },
+      "cisa_kev_count": 5,
+      "cisa_kev_pct_of_total": 0.072,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2026-111497",
+          "vendor_project": "Google",
+          "product": "Brotli",
+          "vulnerability_name": "Google Brotli Unchecked Return Value Vulnerability",
+          "date_added": "2026-10-27",
+          "published": "2026-10-22",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-252",
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-31431",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Incorrect Resource Transfer Between Spheres Vulnerability",
+          "date_added": "2026-05-01",
+          "published": "2026-04-22",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-669",
+            "CWE-1288"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-46300",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Missing Initialization of a Variable Vulnerability",
+          "date_added": "2026-10-28",
+          "published": "2026-05-23",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787",
+            "CWE-456",
+            "CWE-123"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-53266",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Out-of-Bounds Write Vulnerability",
+          "date_added": "2026-09-18",
+          "published": "2026-06-25",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-53362",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Unspecified Vulnerability",
+          "date_added": "2026-08-27",
+          "published": "2026-07-04",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787",
+            "CWE-122"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2025-12": 10,
+        "2026-01": 7,
+        "2026-02": 11,
+        "2026-03": 33,
+        "2026-04": 156,
+        "2026-05": 403,
+        "2026-06": 549,
+        "2026-07": 902,
+        "2026-08": 1662,
+        "2026-09": 2111,
+        "2026-10": 1055,
+        "2026-11": 81
+      }
+    },
+    "ubuntu_2604_kernel": {
+      "cohort_id": "ubuntu_2604_kernel",
+      "label": "Ubuntu 26.04 LTS Linux Kernel Only",
+      "total_cves": 6322,
+      "scored_cves": 3712,
+      "unscored_cves": 2610,
+      "cvss_versions_used": {
+        "4.0": 2,
+        "3.1": 3710
+      },
+      "cvss_mean": 7.53,
+      "cvss_median": 7.8,
+      "cvss_stdev": 1.35,
+      "cvss_min": 2.0,
+      "cvss_max": 10.0,
+      "severity_distribution": {
+        "Low": {
+          "count": 12,
+          "pct_of_total": 0.19,
+          "pct_of_scored": 0.32
+        },
+        "Medium": {
+          "count": 842,
+          "pct_of_total": 13.32,
+          "pct_of_scored": 22.68
+        },
+        "High": {
+          "count": 2384,
+          "pct_of_total": 37.71,
+          "pct_of_scored": 64.22
+        },
+        "Critical": {
+          "count": 474,
+          "pct_of_total": 7.5,
+          "pct_of_scored": 12.77
+        },
+        "Unscored": {
+          "count": 2610,
+          "pct_of_total": 41.28,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 1743,
+      "cwe_unclassified_cves": 4579,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 368,
+          "pct_of_cwe_classified": 21.11,
+          "pct_of_total": 5.82
+        },
+        {
+          "cwe_id": "CWE-476",
+          "name": "NULL Pointer Dereference",
+          "count": 239,
+          "pct_of_cwe_classified": 13.71,
+          "pct_of_total": 3.78
+        },
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 218,
+          "pct_of_cwe_classified": 12.51,
+          "pct_of_total": 3.45
+        },
+        {
+          "cwe_id": "CWE-401",
+          "name": "Missing Release of Memory after Effective Lifetime",
+          "count": 160,
+          "pct_of_cwe_classified": 9.18,
+          "pct_of_total": 2.53
+        },
+        {
+          "cwe_id": "CWE-787",
+          "name": "Out-of-bounds Write",
+          "count": 150,
+          "pct_of_cwe_classified": 8.61,
+          "pct_of_total": 2.37
+        },
+        {
+          "cwe_id": "CWE-362",
+          "name": "Race Condition",
+          "count": 145,
+          "pct_of_cwe_classified": 8.32,
+          "pct_of_total": 2.29
+        },
+        {
+          "cwe_id": "CWE-667",
+          "name": "Improper Locking",
+          "count": 79,
+          "pct_of_cwe_classified": 4.53,
+          "pct_of_total": 1.25
+        },
+        {
+          "cwe_id": "CWE-190",
+          "name": "Integer Overflow or Wraparound",
+          "count": 58,
+          "pct_of_cwe_classified": 3.33,
+          "pct_of_total": 0.92
+        },
+        {
+          "cwe_id": "CWE-20",
+          "name": "Improper Input Validation",
+          "count": 55,
+          "pct_of_cwe_classified": 3.16,
+          "pct_of_total": 0.87
+        },
+        {
+          "cwe_id": "CWE-415",
+          "name": "Double Free",
+          "count": 52,
+          "pct_of_cwe_classified": 2.98,
+          "pct_of_total": 0.82
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 1251,
+          "pct_of_cwe_classified": 71.77
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 274,
+          "pct_of_cwe_classified": 15.72
+        },
+        "Concurrency & Synchronization": {
+          "count": 225,
+          "pct_of_cwe_classified": 12.91
+        },
+        "Access Control & Privilege": {
+          "count": 28,
+          "pct_of_cwe_classified": 1.61
+        }
+      },
+      "cisa_kev_count": 4,
+      "cisa_kev_pct_of_total": 0.063,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2026-31431",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Incorrect Resource Transfer Between Spheres Vulnerability",
+          "date_added": "2026-05-01",
+          "published": "2026-04-22",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-669",
+            "CWE-1288"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-46300",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Missing Initialization of a Variable Vulnerability",
+          "date_added": "2026-10-28",
+          "published": "2026-05-23",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787",
+            "CWE-456",
+            "CWE-123"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-53266",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Out-of-Bounds Write Vulnerability",
+          "date_added": "2026-09-18",
+          "published": "2026-06-25",
+          "cvss_score": 8.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787"
+          ]
+        },
+        {
+          "cve_id": "CVE-2026-53362",
+          "vendor_project": "Linux",
+          "product": "Kernel",
+          "vulnerability_name": "Linux Kernel Unspecified Vulnerability",
+          "date_added": "2026-08-27",
+          "published": "2026-07-04",
+          "cvss_score": 7.8,
+          "cvss_severity": "High",
+          "cwes": [
+            "CWE-787",
+            "CWE-122"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2025-12": 9,
+        "2026-01": 6,
+        "2026-02": 6,
+        "2026-03": 5,
+        "2026-04": 83,
+        "2026-05": 359,
+        "2026-06": 474,
+        "2026-07": 817,
+        "2026-08": 1550,
+        "2026-09": 1994,
+        "2026-10": 981,
+        "2026-11": 38
+      }
+    },
+    "ubuntu_2604_userland": {
+      "cohort_id": "ubuntu_2604_userland",
+      "label": "Ubuntu 26.04 LTS Core Userland Only",
+      "total_cves": 658,
+      "scored_cves": 658,
+      "unscored_cves": 0,
+      "cvss_versions_used": {
+        "3.1": 629,
+        "4.0": 22,
+        "3.0": 7
+      },
+      "cvss_mean": 6.71,
+      "cvss_median": 7.1,
+      "cvss_stdev": 1.59,
+      "cvss_min": 1.9,
+      "cvss_max": 9.8,
+      "severity_distribution": {
+        "Low": {
+          "count": 48,
+          "pct_of_total": 7.29,
+          "pct_of_scored": 7.29
+        },
+        "Medium": {
+          "count": 253,
+          "pct_of_total": 38.45,
+          "pct_of_scored": 38.45
+        },
+        "High": {
+          "count": 316,
+          "pct_of_total": 48.02,
+          "pct_of_scored": 48.02
+        },
+        "Critical": {
+          "count": 41,
+          "pct_of_total": 6.23,
+          "pct_of_scored": 6.23
+        },
+        "Unscored": {
+          "count": 0,
+          "pct_of_total": 0.0,
+          "pct_of_scored": null
+        }
+      },
+      "cwe_classified_cves": 655,
+      "cwe_unclassified_cves": 3,
+      "top_10_cwes": [
+        {
+          "cwe_id": "CWE-125",
+          "name": "Out-of-bounds Read",
+          "count": 78,
+          "pct_of_cwe_classified": 11.91,
+          "pct_of_total": 11.85
+        },
+        {
+          "cwe_id": "CWE-190",
+          "name": "Integer Overflow or Wraparound",
+          "count": 54,
+          "pct_of_cwe_classified": 8.24,
+          "pct_of_total": 8.21
+        },
+        {
+          "cwe_id": "CWE-122",
+          "name": "Heap-based Buffer Overflow",
+          "count": 47,
+          "pct_of_cwe_classified": 7.18,
+          "pct_of_total": 7.14
+        },
+        {
+          "cwe_id": "CWE-787",
+          "name": "Out-of-bounds Write",
+          "count": 47,
+          "pct_of_cwe_classified": 7.18,
+          "pct_of_total": 7.14
+        },
+        {
+          "cwe_id": "CWE-416",
+          "name": "Use After Free",
+          "count": 30,
+          "pct_of_cwe_classified": 4.58,
+          "pct_of_total": 4.56
+        },
+        {
+          "cwe_id": "CWE-476",
+          "name": "NULL Pointer Dereference",
+          "count": 29,
+          "pct_of_cwe_classified": 4.43,
+          "pct_of_total": 4.41
+        },
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling",
+          "count": 23,
+          "pct_of_cwe_classified": 3.51,
+          "pct_of_total": 3.5
+        },
+        {
+          "cwe_id": "CWE-367",
+          "name": "TOCTOU Race Condition",
+          "count": 22,
+          "pct_of_cwe_classified": 3.36,
+          "pct_of_total": 3.34
+        },
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access",
+          "count": 22,
+          "pct_of_cwe_classified": 3.36,
+          "pct_of_total": 3.34
+        },
+        {
+          "cwe_id": "CWE-126",
+          "name": "Buffer Over-read",
+          "count": 16,
+          "pct_of_cwe_classified": 2.44,
+          "pct_of_total": 2.43
+        }
+      ],
+      "cwe_family_distribution": {
+        "Memory Safety & Corruption": {
+          "count": 325,
+          "pct_of_cwe_classified": 49.62
+        },
+        "Other Logic / Input / Crypto": {
+          "count": 266,
+          "pct_of_cwe_classified": 40.61
+        },
+        "Access Control & Privilege": {
+          "count": 51,
+          "pct_of_cwe_classified": 7.79
+        },
+        "Concurrency & Synchronization": {
+          "count": 22,
+          "pct_of_cwe_classified": 3.36
+        }
+      },
+      "cisa_kev_count": 1,
+      "cisa_kev_pct_of_total": 0.152,
+      "cisa_kev_entries": [
+        {
+          "cve_id": "CVE-2026-111497",
+          "vendor_project": "Google",
+          "product": "Brotli",
+          "vulnerability_name": "Google Brotli Unchecked Return Value Vulnerability",
+          "date_added": "2026-10-27",
+          "published": "2026-10-22",
+          "cvss_score": 9.8,
+          "cvss_severity": "Critical",
+          "cwes": [
+            "CWE-252",
+            "CWE-787"
+          ]
+        }
+      ],
+      "monthly_counts": {
+        "2025-12": 1,
+        "2026-01": 1,
+        "2026-02": 5,
+        "2026-03": 28,
+        "2026-04": 73,
+        "2026-05": 44,
+        "2026-06": 75,
+        "2026-07": 85,
+        "2026-08": 112,
+        "2026-09": 117,
+        "2026-10": 74,
+        "2026-11": 43
+      }
+    }
+  }
+}

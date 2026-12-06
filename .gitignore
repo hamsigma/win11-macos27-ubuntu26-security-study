@@ -1,0 +1,13 @@
+# Project brief / agent instructions (excluded from remote repo)
+agents.md
+AGENTS.md
+
+# Large raw API dumps (>100 MB exceeds GitHub limit; reproducible via scripts/fetch_data.py)
+data/raw/*
+!data/raw/fetch_manifest.json
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

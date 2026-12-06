@@ -1,0 +1,48 @@
+{
+  "fetched_at_utc": "2026-12-06T15:36:10.668609+00:00",
+  "observation_period": {
+    "start": "2025-12-01",
+    "end": "2026-12-06"
+  },
+  "cisa_kev": {
+    "count": 1814,
+    "cached": true
+  },
+  "msrc": {
+    "months_fetched": [
+      "2025-Dec",
+      "2026-Jan",
+      "2026-Feb",
+      "2026-Mar",
+      "2026-Apr",
+      "2026-May",
+      "2026-Jun",
+      "2026-Jul",
+      "2026-Aug",
+      "2026-Sep",
+      "2026-Oct",
+      "2026-Nov",
+      "2026-Dec"
+    ]
+  },
+  "apple": {
+    "advisories_fetched": 30
+  },
+  "ubuntu": {
+    "notices_count": 700,
+    "main_packages_count": 2406
+  },
+  "nvd_bulk": {
+    "nvd_microsoft_cna": 5622,
+    "nvd_apple_cna": 1366,
+    "nvd_apple_macos_cpe": 2658,
+    "nvd_ubuntu_cna": 182,
+    "nvd_linux_kernel_cna": 11882,
+    "nvd_ubuntu_cpe": 19
+  },
+  "nvd_full_period": {
+    "total_nvd_scanned": 119756,
+    "matched_records": 24915,
+    "cached": true
+  }
+}

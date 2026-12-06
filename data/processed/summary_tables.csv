@@ -1,0 +1,8 @@
+cohort_id,label,total_cves,scored_cves,unscored_cves,low_count,medium_count,high_count,critical_count,cvss_mean,cvss_median,cwe_classified_cves,top_1_cwe,top_2_cwe,top_3_cwe,cisa_kev_count,cisa_kev_pct
+windows_11_core,Windows 11 Pro Core OS (24H2/25H2/26H2),3424,3424,0,6,773,2534,111,7.27,7.5,3423,CWE-416 (905),CWE-122 (856),CWE-125 (395),13,0.38
+windows_11_26h2,Windows 11 Pro 26H2 (Oct-Nov 2026),1664,1664,0,1,407,1195,61,7.23,7.5,1664,CWE-416 (440),CWE-122 (392),CWE-125 (210),2,0.12
+macos_core,macOS Core OS (Tahoe 26 & Golden Gate 27),1087,1087,0,42,580,379,86,6.58,6.5,1068,CWE-787 (129),CWE-125 (110),CWE-416 (99),6,0.552
+macos_27_golden_gate,macOS 27 Golden Gate (Sep-Nov 2026),551,551,0,20,301,206,24,6.49,6.5,549,CWE-787 (77),CWE-125 (75),CWE-416 (46),2,0.363
+ubuntu_2604_core,Ubuntu 26.04 LTS Core OS + Kernel 7.0,6980,4370,2610,60,1095,2700,515,7.41,7.8,2398,CWE-416 (398),CWE-125 (296),CWE-476 (268),5,0.072
+ubuntu_2604_kernel,Ubuntu 26.04 LTS Linux Kernel Only,6322,3712,2610,12,842,2384,474,7.53,7.8,1743,CWE-416 (368),CWE-476 (239),CWE-125 (218),4,0.063
+ubuntu_2604_userland,Ubuntu 26.04 LTS Core Userland Only,658,658,0,48,253,316,41,6.71,7.1,655,CWE-125 (78),CWE-190 (54),CWE-122 (47),1,0.152
