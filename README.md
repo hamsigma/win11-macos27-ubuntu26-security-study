@@ -3,14 +3,22 @@
 **Comparative Analysis of Security Architectures and Vulnerability Profiles in Modern Operating Systems: A Study on Windows 11 Pro 26H2, macOS 27, and Ubuntu 26.04 LTS**
 
 **Penulis:**
-1. Ilham Ramadhani (`2411102441066`) — *Penulis Korespondensi*
-2. -
-3. -
-4. -
-5. -
+1. Ilham Ramadhani — *Penulis Korespondensi*
+2. Surya Fajar
+3. Rohmi Ihsan
+4. M. Bintang Novariansah Putra
+5. Fatwa Ikhwan Maulaya
+6. Alil Akbar
 
 **Afiliasi:** Program Studi Teknik Informatika, Universitas Muhammadiyah Kalimantan Timur, Samarinda, Indonesia  
-**Email Korespondensi:** `2411102441066@umkt.ac.id` *(email penulis 2–5 menyusul)*
+**Email Korespondensi:** `2411102441066@umkt.ac.id`  
+**Email Penulis:**
+1. `2411102441066@umkt.ac.id`
+2. -
+3. `2411102441245@umkt.ac.id`
+4. `2411102441245@umkt.ac.id`
+5. `2411102441063@umkt.ac.id`
+6. `2411102441067@umkt.ac.id`
 
 ---
 
@@ -77,11 +85,11 @@ Untuk memisahkan komponen inti sistem operasi dan *kernel* dari aplikasi pihak k
 
 **Tabel 1.** Ringkasan Proses *Filtering* Dataset Komponen Inti Sistem Operasi
 
-| Sistem Operasi | Data Mentah Awal (CVE Unik) | Pengecualian Aplikasi Non-Inti | Pengecualian di Luar Rentang NVD | Dataset Bersih Inti (12 Bulan) | Sub-kohort Rilis 2026 / Komponen |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Windows 11 Pro** | 20.279 (MSRC total) | 16.795 (non-Win 11) + 58 (ekstensi Store/.NET) | 2 | **3.424** | 1.664 (khusus **26H2**, Okt–Nov 2026) |
-| **macOS** | 2.658 (CPE NVD) / 1.099 (Advisori OS) | 1.595 (pihak ketiga) + 12 (aplikasi Apple) | 12 | **1.087** | 551 (khusus **Golden Gate 27**, Sep–Nov 2026) |
-| **Ubuntu 26.04 LTS** | 9.035 (700 USN `resolute`) | 892 (`universe`) + 1.115 (aplikasi non-inti `main`) | 127 | **6.980** | 6.322 (*Kernel*) + 658 (*Userland* inti) |
+| Sistem Operasi       |      Data Mentah Awal (CVE Unik)      |           Pengecualian Aplikasi Non-Inti            | Pengecualian di Luar Rentang NVD | Dataset Bersih Inti (12 Bulan) | Sub-kohort Rilis 2026 / Komponen              |
+| :------------------- | :-----------------------------------: | :-------------------------------------------------: | :------------------------------: | :----------------------------: | :-------------------------------------------- |
+| **Windows 11 Pro**   |          20.279 (MSRC total)          |   16.795 (non-Win 11) + 58 (ekstensi Store/.NET)    |                2                 |           **3.424**            | 1.664 (khusus **26H2**, Okt–Nov 2026)         |
+| **macOS**            | 2.658 (CPE NVD) / 1.099 (Advisori OS) |     1.595 (pihak ketiga) + 12 (aplikasi Apple)      |                12                |           **1.087**            | 551 (khusus **Golden Gate 27**, Sep–Nov 2026) |
+| **Ubuntu 26.04 LTS** |      9.035 (700 USN `resolute`)       | 892 (`universe`) + 1.115 (aplikasi non-inti `main`) |               127                |           **6.980**            | 6.322 (*Kernel*) + 658 (*Userland* inti)      |
 
 Sebagaimana ditunjukkan pada Tabel 1, penyaringan tersebut menghilangkan distorsi lintas platform yang besar. Karena **Windows 11 26H2** dan **macOS 27** baru tersedia pada paruh akhir 2026, analisis utama membandingkan lini aktif 12 bulan dengan disertai rincian sub-kohort rilis 2026.
 
@@ -99,13 +107,13 @@ Berdasarkan dokumentasi resmi vendor [20]–[24] dan literatur teknis terkait [1
 
 **Tabel 2.** Perbandingan Arsitektur Keamanan pada Lima Dimensi Evaluasi
 
-| Dimensi Evaluasi | Windows 11 Pro 26H2 | macOS 27 (*Golden Gate*) | Ubuntu 26.04 LTS (*Resolute Raccoon*) |
-| :--- | :--- | :--- | :--- |
-| **1. Proteksi *Kernel* & *Memory Safety*** | *Virtualization-Based Security* (VBS) mengisolasi memori aman via *hypervisor*; HVCI memverifikasi integritas kode *driver* sebelum dimuat; daftar blokir *driver* rentan aktif bawaan; adopsi awal Rust pada komponen *kernel* terpilih [20]. | Eksklusif pada *Apple Silicon*; *Kernel Integrity Protection* (KIP) mengunci memori fisik kode *kernel* dan *kext* via pengontrol memori pasca-*boot*; SIP + *Signed System Volume* (SSV) membatasi modifikasi sistem bahkan bagi `root`; pergeseran ke *System Extensions* [21], [22]. | **Linux Kernel 7.0** dengan perluasan *driver* Rust; migrasi utilitas kritis *userland* ke Rust secara bawaan (`sudo-rs` dan `uutils coreutils`); dukungan *Livepatch* hingga server Arm64 tanpa *reboot*; pemantauan keamanan berbasis eBPF [16], [23]. |
-| **2. *Access Control* & Mitigasi *Privilege Escalation*** | *User Account Control* (UAC) diperkuat **Administrator Protection** yang mengganti hak admin persisten dengan elevasi *just-in-time* terautentikasi Windows Hello [20]. | Model otorisasi berlapis *Transparency, Consent, and Control* (TCC), SIP, serta *entitlements* ketat yang membatasi akses proses *root* terhadap data sensitif [12], [13], [22]. | *Mandatory Access Control* melalui **AppArmor** aktif bawaan; *application permissions prompting* yang ditingkatkan; integrasi `authd` untuk identitas awan; transisi penuh ke **Wayland** menutup celah isolasi X.org [15], [23]. |
-| **3. *Full-Disk Encryption* & *Hardware Root of Trust*** | **TPM 2.0** dan *UEFI Secure Boot* bersifat wajib; **BitLocker** mengikat kunci XTS-AES ke TPM 2.0 dengan pengamanan tambahan saat peralihan ke akun lokal [11]. | *Apple Silicon Secure Enclave* menjadi *hardware root of trust*; **FileVault** mengenkripsi volume penuh dengan pengikatan kunci ke *Secure Enclave* [21], [22]. | Ketersediaan penuh **TPM-backed Full-Disk Encryption** langsung dari penginstal standar; kesiapan kriptografi pasca-kuantum bawaan pada OpenSSH (`mlkem768x25519-sha256`) [23]. |
-| **4. *Application Sandboxing* & Integritas Aplikasi** | *Smart App Control* dan *Microsoft Defender* terintegrasi *cloud*; *AppContainer* mengisolasi aplikasi UWP, namun dukungan luas binari Win32 *legacy* memperluas permukaan eksekusi. | **Gatekeeper** mewajibkan *Code Signing* dan **Notarization** Apple; **App Sandbox** wajib bagi App Store; **XProtect** memindai dan meremediasi *malware* di latar belakang [12], [21]. | **Snap confinement** memanfaatkan AppArmor, *seccomp-bpf*, dan *cgroups* untuk isolasi aplikasi; verifikasi paket APT via tanda tangan GPG; paket `.deb` tradisional berjalan tanpa *sandbox* penuh [17]. |
-| **5. Manajemen *Patch* & Profil Kerentanan** | Siklus *Patch Tuesday* bulanan terpusat (MSRC), *enablement package* lintas `24H2/25H2/26H2`, serta integrasi *built-in Sysmon* untuk pemburuan ancaman [20]. | Pembaruan terpadu melalui *Apple Software Update* ditambah *Background Security Improvements* untuk perbaikan cepat tanpa menunggu rilis minor [21]. | Dukungan LTS 5 tahun (hingga April 2031) via *Ubuntu Security Notices* (USN), *unattended-upgrades*, dan *Canonical Livepatch* untuk *kernel* [23], [24]. |
+| Dimensi Evaluasi                                          | Windows 11 Pro 26H2                                                                                                                                                                                                                            | macOS 27 (*Golden Gate*)                                                                                                                                                                                                                                                                | Ubuntu 26.04 LTS (*Resolute Raccoon*)                                                                                                                                                                                                                    |
+| :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Proteksi *Kernel* & *Memory Safety***                | *Virtualization-Based Security* (VBS) mengisolasi memori aman via *hypervisor*; HVCI memverifikasi integritas kode *driver* sebelum dimuat; daftar blokir *driver* rentan aktif bawaan; adopsi awal Rust pada komponen *kernel* terpilih [20]. | Eksklusif pada *Apple Silicon*; *Kernel Integrity Protection* (KIP) mengunci memori fisik kode *kernel* dan *kext* via pengontrol memori pasca-*boot*; SIP + *Signed System Volume* (SSV) membatasi modifikasi sistem bahkan bagi `root`; pergeseran ke *System Extensions* [21], [22]. | **Linux Kernel 7.0** dengan perluasan *driver* Rust; migrasi utilitas kritis *userland* ke Rust secara bawaan (`sudo-rs` dan `uutils coreutils`); dukungan *Livepatch* hingga server Arm64 tanpa *reboot*; pemantauan keamanan berbasis eBPF [16], [23]. |
+| **2. *Access Control* & Mitigasi *Privilege Escalation*** | *User Account Control* (UAC) diperkuat **Administrator Protection** yang mengganti hak admin persisten dengan elevasi *just-in-time* terautentikasi Windows Hello [20].                                                                        | Model otorisasi berlapis *Transparency, Consent, and Control* (TCC), SIP, serta *entitlements* ketat yang membatasi akses proses *root* terhadap data sensitif [12], [13], [22].                                                                                                        | *Mandatory Access Control* melalui **AppArmor** aktif bawaan; *application permissions prompting* yang ditingkatkan; integrasi `authd` untuk identitas awan; transisi penuh ke **Wayland** menutup celah isolasi X.org [15], [23].                       |
+| **3. *Full-Disk Encryption* & *Hardware Root of Trust***  | **TPM 2.0** dan *UEFI Secure Boot* bersifat wajib; **BitLocker** mengikat kunci XTS-AES ke TPM 2.0 dengan pengamanan tambahan saat peralihan ke akun lokal [11].                                                                               | *Apple Silicon Secure Enclave* menjadi *hardware root of trust*; **FileVault** mengenkripsi volume penuh dengan pengikatan kunci ke *Secure Enclave* [21], [22].                                                                                                                        | Ketersediaan penuh **TPM-backed Full-Disk Encryption** langsung dari penginstal standar; kesiapan kriptografi pasca-kuantum bawaan pada OpenSSH (`mlkem768x25519-sha256`) [23].                                                                          |
+| **4. *Application Sandboxing* & Integritas Aplikasi**     | *Smart App Control* dan *Microsoft Defender* terintegrasi *cloud*; *AppContainer* mengisolasi aplikasi UWP, namun dukungan luas binari Win32 *legacy* memperluas permukaan eksekusi.                                                           | **Gatekeeper** mewajibkan *Code Signing* dan **Notarization** Apple; **App Sandbox** wajib bagi App Store; **XProtect** memindai dan meremediasi *malware* di latar belakang [12], [21].                                                                                                | **Snap confinement** memanfaatkan AppArmor, *seccomp-bpf*, dan *cgroups* untuk isolasi aplikasi; verifikasi paket APT via tanda tangan GPG; paket `.deb` tradisional berjalan tanpa *sandbox* penuh [17].                                                |
+| **5. Manajemen *Patch* & Profil Kerentanan**              | Siklus *Patch Tuesday* bulanan terpusat (MSRC), *enablement package* lintas `24H2/25H2/26H2`, serta integrasi *built-in Sysmon* untuk pemburuan ancaman [20].                                                                                  | Pembaruan terpadu melalui *Apple Software Update* ditambah *Background Security Improvements* untuk perbaikan cepat tanpa menunggu rilis minor [21].                                                                                                                                    | Dukungan LTS 5 tahun (hingga April 2031) via *Ubuntu Security Notices* (USN), *unattended-upgrades*, dan *Canonical Livepatch* untuk *kernel* [23], [24].                                                                                                |
 
 Tabel 2 menyoroti perbedaan filosofi pertahanan ketiga vendor. Windows 11 Pro 26H2 memanfaatkan virtualisasi *hypervisor* (VBS/HVCI) dan elevasi *just-in-time* melalui *Administrator Protection* untuk melindungi ekosistem perangkat keras x64/ARM64 yang heterogen serta mempertahankan kompatibilitas aplikasi Win32. Sebaliknya, macOS 27 mengandalkan kontrol vertikal penuh atas perangkat keras *Apple Silicon*, di mana KIP dan SSV menutup jalur modifikasi sistem bahkan dari akun `root` dan menghilangkan warisan binari Intel. Di sisi lain, Ubuntu 26.04 LTS memprioritaskan pencegahan cacat memori pada lapis bahasa pemrograman (`sudo-rs` dan `uutils`) dan menghilangkan protokol tampilan X.org melalui adopsi penuh Wayland, sambil tetap menyediakan fleksibilitas konfigurasi *open-source* sebagaimana dicatat oleh Amalia dan Siregar [4].
 
@@ -115,15 +123,15 @@ Ringkasan kuantitatif volume CVE dan distribusi tingkat keparahan CVSS selama pe
 
 **Tabel 3.** Ringkasan Statistik Kerentanan dan Distribusi Tingkat Keparahan CVSS
 
-| Kohort Sistem Operasi | Total CVE Inti | Dinilai CVSS | *Unscored* (NVD) | *Low* (0,1–3,9) | *Medium* (4,0–6,9) | *High* (7,0–8,9) | *Critical* (9,0–10,0) | Mean CVSS | Median CVSS |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Windows 11 Core** (`24H2/25H2/26H2`) | **3.424** | 3.424 | 0 | 6 (0,18%) | 773 (22,58%) | 2.534 (74,01%) | 111 (3,24%) | **7,27** | **7,50** |
-| *Sub-kohort: Windows 11 26H2* (Okt–Nov 2026) | 1.664 | 1.664 | 0 | 1 (0,06%) | 407 (24,46%) | 1.195 (71,81%) | 61 (3,67%) | 7,23 | 7,50 |
-| **macOS Core** (`Tahoe 26` & `Golden Gate 27`) | **1.087** | 1.087 | 0 | 42 (3,86%) | 580 (53,36%) | 379 (34,87%) | 86 (7,91%) | **6,58** | **6,50** |
-| *Sub-kohort: macOS 27 Golden Gate* (Sep–Nov 2026) | 551 | 551 | 0 | 20 (3,63%) | 301 (54,63%) | 206 (37,39%) | 24 (4,36%) | 6,49 | 6,50 |
-| **Ubuntu 26.04 LTS Core** (Kernel + Userland) | **6.980** | 4.370 | 2.610 (37,39%) | 60 (1,37%*) | 1.095 (25,06%*) | 2.700 (61,78%*) | 515 (11,78%*) | **7,41** | **7,80** |
-| *Sub-kohort: Linux Kernel Saja* | 6.322 | 3.712 | 2.610 (41,28%) | 12 (0,32%*) | 842 (22,68%*) | 2.384 (64,22%*) | 474 (12,77%*) | 7,53 | 7,80 |
-| *Sub-kohort: Core Userland Saja* | 658 | 658 | 0 | 48 (7,29%) | 253 (38,45%) | 316 (48,02%) | 41 (6,23%) | 6,71 | 7,10 |
+| Kohort Sistem Operasi                             | Total CVE Inti | Dinilai CVSS | *Unscored* (NVD) | *Low* (0,1–3,9) | *Medium* (4,0–6,9) | *High* (7,0–8,9) | *Critical* (9,0–10,0) | Mean CVSS | Median CVSS |
+| :------------------------------------------------ | :------------: | :----------: | :--------------: | :-------------: | :----------------: | :--------------: | :-------------------: | :-------: | :---------: |
+| **Windows 11 Core** (`24H2/25H2/26H2`)            |   **3.424**    |    3.424     |        0         |    6 (0,18%)    |    773 (22,58%)    |  2.534 (74,01%)  |      111 (3,24%)      | **7,27**  |  **7,50**   |
+| *Sub-kohort: Windows 11 26H2* (Okt–Nov 2026)      |     1.664      |    1.664     |        0         |    1 (0,06%)    |    407 (24,46%)    |  1.195 (71,81%)  |      61 (3,67%)       |   7,23    |    7,50     |
+| **macOS Core** (`Tahoe 26` & `Golden Gate 27`)    |   **1.087**    |    1.087     |        0         |   42 (3,86%)    |    580 (53,36%)    |   379 (34,87%)   |      86 (7,91%)       | **6,58**  |  **6,50**   |
+| *Sub-kohort: macOS 27 Golden Gate* (Sep–Nov 2026) |      551       |     551      |        0         |   20 (3,63%)    |    301 (54,63%)    |   206 (37,39%)   |      24 (4,36%)       |   6,49    |    6,50     |
+| **Ubuntu 26.04 LTS Core** (Kernel + Userland)     |   **6.980**    |    4.370     |  2.610 (37,39%)  |   60 (1,37%*)   |  1.095 (25,06%*)   | 2.700 (61,78%*)  |     515 (11,78%*)     | **7,41**  |  **7,80**   |
+| *Sub-kohort: Linux Kernel Saja*                   |     6.322      |    3.712     |  2.610 (41,28%)  |   12 (0,32%*)   |   842 (22,68%*)    | 2.384 (64,22%*)  |     474 (12,77%*)     |   7,53    |    7,80     |
+| *Sub-kohort: Core Userland Saja*                  |      658       |     658      |        0         |   48 (7,29%)    |    253 (38,45%)    |   316 (48,02%)   |      41 (6,23%)       |   6,71    |    7,10     |
 
 *\*Catatan: Pada kohort Ubuntu yang memiliki entri Unscored, persentase keparahan Low–Critical dihitung terhadap jumlah CVE yang telah dinilai CVSS oleh NVD.*
 
@@ -140,13 +148,13 @@ Distribusi lima kategori kelemahan CWE teratas pada tiap sistem operasi (dari CV
 
 **Tabel 4.** Lima Kategori Kelemahan (CWE) Teratas per Sistem Operasi
 
-| Peringkat | Windows 11 Pro Core (N = 3.423) | macOS Core 26 & 27 (N = 1.068) | Ubuntu 26.04 LTS Core (N = 2.398) |
-| :---: | :--- | :--- | :--- |
-| **1** | **CWE-416**: *Use After Free* — **905** (26,44%) | **CWE-787**: *Out-of-bounds Write* — **129** (12,08%) | **CWE-416**: *Use After Free* — **398** (16,60%) |
-| **2** | **CWE-122**: *Heap-based Buffer Overflow* — **856** (25,01%) | **CWE-125**: *Out-of-bounds Read* — **110** (10,30%) | **CWE-125**: *Out-of-bounds Read* — **296** (12,34%) |
-| **3** | **CWE-125**: *Out-of-bounds Read* — **395** (11,54%) | **CWE-416**: *Use After Free* — **99** (9,27%) | **CWE-476**: *NULL Pointer Dereference* — **268** (11,18%) |
-| **4** | **CWE-362**: *Race Condition* — **262** (7,65%) | **CWE-119**: *Memory Buffer Bounds* — **93** (8,71%) | **CWE-787**: *Out-of-bounds Write* — **197** (8,22%) |
-| **5** | **CWE-190**: *Integer Overflow* — **124** (3,62%) | **CWE-284**: *Improper Access Control* — **83** (7,77%) | **CWE-401**: *Memory Leak* (`Missing Release`) — **164** (6,84%) |
+| Peringkat | Windows 11 Pro Core (N = 3.423)                              | macOS Core 26 & 27 (N = 1.068)                          | Ubuntu 26.04 LTS Core (N = 2.398)                                |
+| :-------: | :----------------------------------------------------------- | :------------------------------------------------------ | :--------------------------------------------------------------- |
+|   **1**   | **CWE-416**: *Use After Free* — **905** (26,44%)             | **CWE-787**: *Out-of-bounds Write* — **129** (12,08%)   | **CWE-416**: *Use After Free* — **398** (16,60%)                 |
+|   **2**   | **CWE-122**: *Heap-based Buffer Overflow* — **856** (25,01%) | **CWE-125**: *Out-of-bounds Read* — **110** (10,30%)    | **CWE-125**: *Out-of-bounds Read* — **296** (12,34%)             |
+|   **3**   | **CWE-125**: *Out-of-bounds Read* — **395** (11,54%)         | **CWE-416**: *Use After Free* — **99** (9,27%)          | **CWE-476**: *NULL Pointer Dereference* — **268** (11,18%)       |
+|   **4**   | **CWE-362**: *Race Condition* — **262** (7,65%)              | **CWE-119**: *Memory Buffer Bounds* — **93** (8,71%)    | **CWE-787**: *Out-of-bounds Write* — **197** (8,22%)             |
+|   **5**   | **CWE-190**: *Integer Overflow* — **124** (3,62%)            | **CWE-284**: *Improper Access Control* — **83** (7,77%) | **CWE-401**: *Memory Leak* (`Missing Release`) — **164** (6,84%) |
 
 ![Gambar 3. Distribusi kategori kelemahan dominan (CWE) per sistem operasi](figures/fig3_cwe_distribution.png)
 
@@ -161,11 +169,11 @@ Irisan dataset inti ketiga OS dengan katalog **CISA KEV** versi `2026.12.04` dir
 
 **Tabel 5.** Daftar Kerentanan Aktif Tereksploitasi pada Komponen Inti OS dalam Katalog CISA KEV
 
-| Sistem Operasi | CVE Inti di KEV | Rasio terhadap Total Inti | Daftar CVE KEV Terdeteksi (Skor & Tingkat CVSS) |
-| :--- | :---: | :---: | :--- |
-| **Windows 11 Pro Core** | **13** *(2 di 26H2)* | 0,380% | `CVE-2025-62221` (7,8 *High*), `CVE-2026-20805` (5,5 *Medium*), `CVE-2026-21510` (8,8 *High*), `CVE-2026-21513` (8,8 *High*), `CVE-2026-21519` (7,8 *High*), `CVE-2026-21525` (6,2 *Medium*), `CVE-2026-21533` (7,8 *High*), `CVE-2026-32202` (4,3 *Medium*), `CVE-2026-33824` (9,8 *Critical*), `CVE-2026-68820` (7,0 *High*), `CVE-2026-81963` (7,8 *High*), `CVE-2026-96951` (8,8 *High*, 26H2), `CVE-2026-111497` (9,8 *Critical*, Brotli, 26H2) |
-| **macOS Core** | **6** *(2 di macOS 27)* | 0,552% | `CVE-2025-14174` (8,8 *High*), `CVE-2025-43529` (8,8 *High*), `CVE-2026-20700` (7,8 *High*), `CVE-2026-65400` (9,8 *Critical*, macOS 27), `CVE-2026-86950` (8,8 *High*), `CVE-2026-111497` (9,8 *Critical*, Brotli, macOS 27) |
-| **Ubuntu 26.04 LTS Core** | **5** *(4 Kernel, 1 Userland)* | 0,072% | `CVE-2026-31431` (7,8 *High*, Kernel), `CVE-2026-46300` (7,8 *High*, Kernel), `CVE-2026-53266` (8,8 *High*, Kernel), `CVE-2026-53362` (7,8 *High*, Kernel), `CVE-2026-111497` (9,8 *Critical*, Brotli, Userland) |
+| Sistem Operasi            |        CVE Inti di KEV         | Rasio terhadap Total Inti | Daftar CVE KEV Terdeteksi (Skor & Tingkat CVSS)                                                                                                                                                                                                                                                                                                                                                                                                      |
+| :------------------------ | :----------------------------: | :-----------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Windows 11 Pro Core**   |      **13** *(2 di 26H2)*      |          0,380%           | `CVE-2025-62221` (7,8 *High*), `CVE-2026-20805` (5,5 *Medium*), `CVE-2026-21510` (8,8 *High*), `CVE-2026-21513` (8,8 *High*), `CVE-2026-21519` (7,8 *High*), `CVE-2026-21525` (6,2 *Medium*), `CVE-2026-21533` (7,8 *High*), `CVE-2026-32202` (4,3 *Medium*), `CVE-2026-33824` (9,8 *Critical*), `CVE-2026-68820` (7,0 *High*), `CVE-2026-81963` (7,8 *High*), `CVE-2026-96951` (8,8 *High*, 26H2), `CVE-2026-111497` (9,8 *Critical*, Brotli, 26H2) |
+| **macOS Core**            |    **6** *(2 di macOS 27)*     |          0,552%           | `CVE-2025-14174` (8,8 *High*), `CVE-2025-43529` (8,8 *High*), `CVE-2026-20700` (7,8 *High*), `CVE-2026-65400` (9,8 *Critical*, macOS 27), `CVE-2026-86950` (8,8 *High*), `CVE-2026-111497` (9,8 *Critical*, Brotli, macOS 27)                                                                                                                                                                                                                        |
+| **Ubuntu 26.04 LTS Core** | **5** *(4 Kernel, 1 Userland)* |          0,072%           | `CVE-2026-31431` (7,8 *High*, Kernel), `CVE-2026-46300` (7,8 *High*, Kernel), `CVE-2026-53266` (8,8 *High*, Kernel), `CVE-2026-53362` (7,8 *High*, Kernel), `CVE-2026-111497` (9,8 *Critical*, Brotli, Userland)                                                                                                                                                                                                                                     |
 
 ![Gambar 4. Analisis kerentanan aktif tereksploitasi pada katalog CISA KEV](figures/fig4_cisa_kev_comparison.png)
 
@@ -177,11 +185,11 @@ Setiap sistem operasi menawarkan keseimbangan berbeda antara keamanan bawaan, ko
 
 **Tabel 6.** Matriks *Trade-off* dan Rekomendasi Skenario Penggunaan Sistem Operasi
 
-| Profil Pengguna | Rekomendasi Utama | Alternatif / Konfigurasi Kunci | Pertimbangan *Trade-off* |
-| :--- | :--- | :--- | :--- |
-| **Pengguna Umum & Pekerja Pengetahuan** | **macOS 27 (*Golden Gate*)** | **Windows 11 Pro 26H2** (VBS/HVCI, BitLocker, *Administrator Protection* aktif) | macOS 27 mencatat CVE inti terendah (1.087; median CVSS 6,50) dan pertahanan otomatis *out-of-the-box* (KIP, SIP, Gatekeeper, XProtect), tetapi mengunci pengguna pada perangkat keras *Apple Silicon* berbiaya lebih tinggi [6], [12]. |
-| **Pengembang (*Developer*), Peneliti & *DevOps*** | **Ubuntu 26.04 LTS (*Resolute Raccoon*)** | **macOS 27** (dengan isolasi *microVM* untuk agen/beban kerja terisolasi [14]) | Ubuntu unggul dalam transparansi *open-source*, *userland* bersih (658 CVE; 0 KEV non-pustaka bersama), kontrol AppArmor/Wayland, dan komponen Rust `sudo-rs`, namun membutuhkan *Canonical Livepatch* untuk meredam paparan *Linux Kernel* [4], [16], [23]. |
-| **Lingkungan *Enterprise* & Korporasi** | **Windows 11 Pro 26H2** *(workstation)* / **Ubuntu 26.04 LTS** *(server & cloud)* | **macOS 27** terkelola MDM untuk divisi kreatif atau eksekutif | Windows 11 Pro 26H2 unggul dalam tata kelola terpusat (*BitLocker TPM 2.0*, *built-in Sysmon*, *Administrator Protection*) [11], [20], namun memikul beban penambalan tertinggi (3.424 CVE; 13 KEV termasuk skor *Medium*) sehingga wajib menerapkan prioritas *patching* berbasis CISA KEV [8], [9]. |
+| Profil Pengguna                                   | Rekomendasi Utama                                                                 | Alternatif / Konfigurasi Kunci                                                  | Pertimbangan *Trade-off*                                                                                                                                                                                                                                                                              |
+| :------------------------------------------------ | :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pengguna Umum & Pekerja Pengetahuan**           | **macOS 27 (*Golden Gate*)**                                                      | **Windows 11 Pro 26H2** (VBS/HVCI, BitLocker, *Administrator Protection* aktif) | macOS 27 mencatat CVE inti terendah (1.087; median CVSS 6,50) dan pertahanan otomatis *out-of-the-box* (KIP, SIP, Gatekeeper, XProtect), tetapi mengunci pengguna pada perangkat keras *Apple Silicon* berbiaya lebih tinggi [6], [12].                                                               |
+| **Pengembang (*Developer*), Peneliti & *DevOps*** | **Ubuntu 26.04 LTS (*Resolute Raccoon*)**                                         | **macOS 27** (dengan isolasi *microVM* untuk agen/beban kerja terisolasi [14])  | Ubuntu unggul dalam transparansi *open-source*, *userland* bersih (658 CVE; 0 KEV non-pustaka bersama), kontrol AppArmor/Wayland, dan komponen Rust `sudo-rs`, namun membutuhkan *Canonical Livepatch* untuk meredam paparan *Linux Kernel* [4], [16], [23].                                          |
+| **Lingkungan *Enterprise* & Korporasi**           | **Windows 11 Pro 26H2** *(workstation)* / **Ubuntu 26.04 LTS** *(server & cloud)* | **macOS 27** terkelola MDM untuk divisi kreatif atau eksekutif                  | Windows 11 Pro 26H2 unggul dalam tata kelola terpusat (*BitLocker TPM 2.0*, *built-in Sysmon*, *Administrator Protection*) [11], [20], namun memikul beban penambalan tertinggi (3.424 CVE; 13 KEV termasuk skor *Medium*) sehingga wajib menerapkan prioritas *patching* berbasis CISA KEV [8], [9]. |
 
 Secara praktis, administrator *enterprise* pada Windows 11 Pro 26H2 perlu mengaktifkan VBS/HVCI dan *Administrator Protection* serta menyelaraskan prioritas tambalan dengan katalog CISA KEV, sementara pengelola Ubuntu 26.04 LTS disarankan mengaktifkan *TPM-backed FDE* dan *Canonical Livepatch* serta membatasi paket dari repositori *universe* pada node produksi.
 
