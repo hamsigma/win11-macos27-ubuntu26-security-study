@@ -2,23 +2,9 @@
 
 **Comparative Analysis of Security Architectures and Vulnerability Profiles in Modern Operating Systems: A Study on Windows 11 Pro 26H2, macOS 27, and Ubuntu 26.04 LTS**
 
-**Penulis:**
-1. Ilham Ramadhani — *Penulis Korespondensi*
-2. Surya Fajar
-3. Rohmi Ihsan
-4. M. Bintang Novariansah Putra
-5. Fatwa Ikhwan Maulaya
-6. Alil Akbar
-
-**Afiliasi:** Program Studi Teknik Informatika, Universitas Muhammadiyah Kalimantan Timur, Samarinda, Indonesia  
-**Email Korespondensi:** `2411102441066@umkt.ac.id`  
-**Email Penulis:**
-1. `2411102441066@umkt.ac.id`
-2. -
-3. `2411102441245@umkt.ac.id`
-4. `2411102441245@umkt.ac.id`
-5. `2411102441063@umkt.ac.id`
-6. `2411102441067@umkt.ac.id`
+**Ilham Ramadhani\*¹, Surya Fajar², Rohmi Ihsan³, M. Bintang Novariansah Putra⁴, Fatwa Ikhwan Maulaya⁵, Alil Akbar⁶**  
+¹,²,³,⁴,⁵,⁶ Program Studi Teknik Informatika, Universitas Muhammadiyah Kalimantan Timur, Samarinda, Indonesia  
+*e-mail:* \*¹`2411102441066@umkt.ac.id`, ²`-`, ³`2411102441245@umkt.ac.id`, ⁴`2411102441245@umkt.ac.id`, ⁵`2411102441063@umkt.ac.id`, ⁶`2411102441067@umkt.ac.id`
 
 ---
 
